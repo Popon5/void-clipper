@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+/* LAYOUT */
+body { margin: 0; background: #1b1b1d; color: #ececee; font-size: 12px; }
+#app { position: absolute; top: 0; right: 0; bottom: 0; left: 0; padding: 14px; overflow-y: auto; }
+h1 { margin: 0 0 12px; font-size: 18px; color: #FCC1D0; }
+.card { background: #242427; border-radius: 8px; padding: 4px 12px 12px; margin-bottom: 10px; }
+label { display: block; margin: 10px 0 4px; color: #a9a9b0; }
+textarea { width: 100%; height: 110px; margin: 0; }
+input { width: 100%; margin: 0; }
+textarea { box-sizing: border-box; padding: 6px 10px; }
+input { box-sizing: border-box; padding: 0 10px; }
+input[type="checkbox"] { width: auto; margin: 0 8px 0 0; padding: 0; }
+.check { display: flex; flex-direction: row; align-items: center; margin-top: 10px; color: #ececee; }
+/* CHOICE BUTTONS */
+.chips { display: flex; flex-direction: row; flex-wrap: wrap; }
+.chip { padding: 6px 10px; margin: 0 6px 6px 0; border: 1px solid #45454b; border-radius: 6px; cursor: pointer; }
+.chip:hover, .chip:focus { border-color: #FCC1D0; }
+.chip.on { background: #FCC1D0; border-color: #FCC1D0; color: #1b1b1d; font-weight: bold; }
+.tabs { margin-top: 12px; }
+.tabs .chip { flex: 1; text-align: center; }
+/* POSITION */
+.row { display: flex; flex-direction: row; }
+.row > div { flex: 1; margin-right: 8px; }
+/* ACTION */
+#preview { margin: 4px 0 8px; white-space: pre-wrap; color: #a9a9b0; }
+#create { padding: 11px; border-radius: 8px; background: #FCC1D0; color: #1b1b1d; font-size: 13px; font-weight: bold; text-align: center; cursor: pointer; }
+#create.busy { background: #6d565d; }
+#status { margin: 8px 0; white-space: pre-wrap; color: #FCC1D0; }
+</style>
+</head>
+<body>
+<div id="app">
+<h1>VOD Clipper</h1>
+
+<div class="card">
+<div class="chips tabs" id="useMarkers">
+<div class="chip on" tabindex="0" data-value="">Timestamps</div>
+<div class="chip" tabindex="0" data-value="1">Markers</div>
+</div>
+<div id="textOptions">
+<label>One clip per line: start - end | title (optional)</label>
+<textarea id="times"></textarea>
+<label>Padding (seconds before and after)</label>
+<input id="pad" value="0">
+</div>
+<div id="markerOptions" style="display:none">
+<label>Seconds before and after each marker</label>
+<input id="around" value="10">
+</div>
+</div>
+
+<div class="card">
+<label>Bin name</label>
+<input id="bin" value="VOD Clips">
+<label>Format</label>
+<div class="chips" id="format">
+<div class="chip on" tabindex="0" data-value="same">Source</div>
+<div class="chip" tabindex="0" data-value="16:9">16:9</div>
+<div class="chip" tabindex="0" data-value="9:16">9:16</div>
+<div class="chip" tabindex="0" data-value="1:1">1:1</div>
+<div class="chip" tabindex="0" data-value="4:5">4:5</div>
+</div>
+<label>Scaling</label>
+<div class="chips" id="scaling">
+<div class="chip on" tabindex="0" data-value="none">Keep</div>
+<div class="chip" tabindex="0" data-value="fit">Fit</div>
+<div class="chip" tabindex="0" data-value="fill">Fill</div>
+<div class="chip" tabindex="0" data-value="custom">Custom %</div>
+</div>
+<div id="customOptions" style="display:none"><input id="custom" value="100"></div>
+<label>Position</label>
+<div class="chips" id="position">
+<div class="chip on" tabindex="0" data-value="none">Keep</div>
+<div class="chip" tabindex="0" data-value="set">Set X and Y</div>
+</div>
+<div id="positionOptions" style="display:none">
+<div class="row">
+<div><label>X</label><input id="posX"></div>
+<div><label>Y</label><input id="posY"></div>
+</div>
+</div>
+<div class="check"><input type="checkbox" id="v1Only"><div>Scale and position only V1</div></div>
+</div>
+
+<div id="preview"></div>
+<div id="create" tabindex="0">Create clips</div>
+<div id="status"></div>
+</div>
+<script src="ui.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
