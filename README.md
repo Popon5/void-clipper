@@ -1,4 +1,4 @@
-# VOD Clipper
+# Void Clipper
 
 A Premiere Pro panel that cuts a long VOD into clips from timestamps or sequence markers.
 
@@ -9,6 +9,7 @@ A Premiere Pro panel that cuts a long VOD into clips from timestamps or sequence
 
 ## Requirements
 - Premiere Pro 25.6 or newer
+- Creative Cloud Desktop
 
 ## Install
 - Download the `.ccx` file from Releases and double-click it.
