@@ -8,11 +8,12 @@ A Premiere Pro panel that cuts a long VOD into clips from timestamps or sequence
 - Scale and position controls
 
 ## Requirements
-Premiere Pro 25.6 or newer
+- Premiere Pro 25.6 or newer
 
 ## Install
-Download the `.ccx` file from Releases and double-click it.
-Then open Premiere and go to Window > UXP Plugins.
+- Download the `.ccx` file from Releases and double-click it.
+- Open Premiere and go to Window > UXP Plugins.
 
 ## Note
-Early version. Try it on a copy of your project first.
+- Early version? Try it on a copy of your project first.
+- You will need Creative Cloud Desktop to install the plugin.
